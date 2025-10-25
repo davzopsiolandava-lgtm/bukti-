@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LIST PAYMENT DENN SHOP</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      width: 80%;
+      max-width: 600px;
+    }
+
+    h2 {
+      color: #333;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 20px;
+      padding: 15px;
+      background-color: #f9f9f9;
+      border-left: 5px solid #5cb85c;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    strong {
+      color: #333;
+    }
+
+    button {
+      background-color: #5cb85c;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #449d44;
+    }
+
+    /* Gaya untuk input file */
+    input[type="file"] {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>LIST PAYMENT DENN SHOP</h2>
+    <ul>
+      <li>
+        <strong>DANA: A/N IWAN JUANDA</strong>
+        <button id="danaButton">Salin Nomor DANA</button>
+      </li>
+      <li>
+        <strong>OVO: A/N FAJAR</strong>
+        <button id="ovoButton">Salin Nomor OVO</button>
+      </li>
+      <li>
+        <strong>GOPAY: A/N FAJAR DWIGUNA</strong>
+        <button id="gopayButton">Salin Nomor GOPAY</button>
+      </li>
+      <li>
+        <strong>SEABANK: A/N JACK</strong>
+        <button id="seaBankButton">Salin Nomor SeaBank</button>
+      </li>
+    </ul>
+
+    <div>
+      <h3>Unggah Bukti Transaksi</h3>
+      <input type="file" id="buktiTransaksi" name="buktiTransaksi">
+      <button id="uploadButton">Unggah</button>
+      <p id="statusUnggah"></p>
+    </div>
+  </div>
+
+  <script>
+    // Fungsi untuk menyalin teks ke clipboard
+    function copyToClipboard(text) {
+      var tempTextArea = document.createElement("textarea");
+      tempTextArea.value = text;
+      tempTextArea.style.position = "fixed";
+      tempTextArea.style.top = 0;
+      tempTextArea.style.left = 0;
+      tempTextArea.style.width = "2em";
+      tempTextArea.style.height = "2em";
+      tempTextArea.style.padding = 0;
+      tempTextArea.style.border = "none";
+      tempTextArea.style.outline = "none";
+      tempTextArea.style.boxShadow = "none";
+      tempTextArea.style.background = "transparent";
+      document.body.appendChild(tempTextArea);
+      tempTextArea.focus();
+      tempTextArea.select();
+      try {
+        var successful = document.execCommand('copy');
+        var msg = successful ? 'berhasil' : 'gagal';
+        console.log('Menyalin teks: ' + msg);
+      } catch (err) {
+        console.log('Tidak dapat menyalin teks: ' + err);
+      }
+      document.body.removeChild(tempTextArea);
+    }
+
+    // Event listener untuk tombol DANA
+    document.getElementById("danaButton").addEventListener("click", function() {
+      var nomorDANA = "089516690416";
+      copyToClipboard(nomorDANA);
+    });
+
+    // Event listener untuk tombol OVO
+    document.getElementById("ovoButton").addEventListener("click", function() {
+      var nomorOVO = "089688154855";
+      copyToClipboard(nomorOVO);
+    });
+
+    // Event listener untuk tombol GOPAY
+    document.getElementById("gopayButton").addEventListener("click", function() {
+      var nomorGOPAY = "083817443881";
+      copyToClipboard(nomorGOPAY);
+    });
+
+    // Event listener untuk tombol SeaBank
+    document.getElementById("seaBankButton").addEventListener("click", function() {
+      var nomorSeaBank = "902819374656";
+      copyToClipboard(nomorSeaBank);
+    });
+
+    // Fitur Unggah Bukti Transaksi
+    document.getElementById("uploadButton").addEventListener("click", function() {
+      var fileInput = document.getElementById("buktiTransaksi");
+      var statusUnggah = document.getElementById("statusUnggah");
+      var file = fileInput.files[0];
+
+      if (file) {
+        statusUnggah.textContent = "Mengunggah...";
+
+        // Simulasikan proses unggah (ganti dengan implementasi server-side)
+        setTimeout(function() {
+          statusUnggah.textContent = "Berhasil diunggah: " + file.name;
+        }, 2000);
+      } else {
+        statusUnggah.textContent = "Pilih file terlebih dahulu.";
+      }
+    });
+  </script>
+</body>
+</html>
